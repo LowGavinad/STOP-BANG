@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมิน ANAMAI STOP-BANG</title>
+    <style>
+        body {
+            font-family: 'Sarabun', Tahoma, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .question-box {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border-left: 5px solid #3498db;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+            font-weight: normal;
+        }
+        .radio-group-horizontal {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            font-weight: normal;
+        }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #27ae60;
+        }
+        #resultArea {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .high-risk { background-color: #ffcccc; border: 2px solid #e74c3c; color: #c0392b; }
+        .med-risk { background-color: #fff3cd; border: 2px solid #f1c40f; color: #b8860b; }
+        .low-risk { background-color: #d4edda; border: 2px solid #2ecc71; color: #155724; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>แบบประเมินคัดกรอง<br>โรคหยุดหายใจขณะหลับจากการอุดกั้น<br>"ANAMAI STOP-BANG"</h2>
+    <p style="text-align: center; color: #7f8c8d;">สำหรับผู้ที่มีอายุ 18 ปี ขึ้นไป</p>
+
+    <form id="stopBangForm">
+        <h3>1. ข้อมูลร่างกาย (B-A-N-G)</h3>
+        <div class="form-group">
+            <label>เพศ (Gender - G)</label>
+            <select id="gender" required>
+                <option value="">-- เลือกเพศ --</option>
+                <option value="male">ชาย</option>
+                <option value="female">หญิง</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>อายุ (Age - A) - ปี</label>
+            <input type="number" id="age" min="18" max="120" required>
+        </div>
+        <div class="form-group">
+            <label>ส่วนสูง - เซนติเมตร</label>
+            <input type="number" id="height" min="100" max="250" required>
+        </div>
+        <div class="form-group">
+            <label>น้ำหนัก - กิโลกรัม</label>
+            <input type="number" id="weight" min="30" max="300" required>
+        </div>
+        <div class="form-group">
+            <label>เส้นรอบคอ (Neck Circumference - N) - เซนติเมตร (วัดตรงบริเวณลูกกระเดือก)</label>
+            <input type="number" id="neck" min="20" max="80" required>
+        </div>
+
+        <h3>2. โรคประจำตัว (โรคร่วมที่สำคัญ)</h3>
+        <div class="question-box" style="border-left: 5px solid #e67e22;">
+            <label>ท่านมีโรคประจำตัวดังต่อไปนี้หรือไม่? (เลือกได้มากกว่า 1 ข้อ)</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="disease_ht" value="HT"> ความดันโลหิตสูง</label>
+                <label><input type="checkbox" id="disease_ihd" value="IHD"> โรคหัวใจขาดเลือด</label>
+                <label><input type="checkbox" id="disease_stroke" value="Stroke"> โรคหลอดเลือดสมอง</label>
+            </div>
+        </div>
+
+        <h3>3. อาการขณะนอนหลับและสุขภาพ (S-T-O-P)</h3>
+        
+        <div class="question-box">
+            <label><b>S (Snoring):</b> คุณนอนกรนดัง หรือไม่?</label>
+            <div class="radio-group-horizontal">
+                <label><input type="radio" name="snoring" value="1" required> ใช่</label>
+                <label><input type="radio" name="snoring" value="0"> ไม่ใช่</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <label><b>T (Tired):</b> คุณมักรู้สึกอ่อนเพลีย ล้า หรือ ง่วงนอนในเวลากลางวันบ่อยๆ หรือไม่?</label>
+            <div class="radio-group-horizontal">
+                <label><input type="radio" name="tired" value="1" required> ใช่</label>
+                <label><input type="radio" name="tired" value="0"> ไม่ใช่</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <label><b>O (Observed):</b> มีคนสังเกตเห็นว่า คุณหยุดหายใจขณะนอนหลับ หรือไม่?</label>
+            <div class="radio-group-horizontal">
+                <label><input type="radio" name="observed" value="1" required> ใช่</label>
+                <label><input type="radio" name="observed" value="0"> ไม่ใช่</label>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <label><b>P (Blood pressure):</b> คุณมีความดันโลหิตสูง หรือกำลังรักษาโรคความดันโลหิตสูงอยู่ หรือไม่?</label>
+            <div class="radio-group-horizontal">
+                <label><input type="radio" name="bp" value="1" required> ใช่</label>
+                <label><input type="radio" name="bp" value="0"> ไม่ใช่</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="calculateScore()">ประเมินความเสี่ยง</button>
+    </form>
+
+    <div id="resultArea">
+        <h3 id="scoreText"></h3>
+        <p id="adviceText"></p>
+    </div>
+</div>
+
+<script>
+    // ซิงค์ข้อมูลระหว่าง Checkbox ความดันฯ และ คำถามข้อ P ให้ตรงกัน
+    const bpRadioYes = document.querySelector('input[name="bp"][value="1"]');
+    const diseaseHtCheckbox = document.getElementById('disease_ht');
+
+    bpRadioYes.addEventListener('change', function() {
+        if(this.checked) diseaseHtCheckbox.checked = true;
+    });
+    diseaseHtCheckbox.addEventListener('change', function() {
+        if(this.checked) {
+            bpRadioYes.checked = true;
+        }
+    });
+
+    function calculateScore() {
+        const form = document.getElementById('stopBangForm');
+        
+        // 💡 แก้ไขตรงนี้: ใช้ reportValidity() เพื่อให้ระบบชี้เป้าช่องที่ลืมกรอกให้อัตโนมัติ
+        if (!form.reportValidity()) {
+            return; 
+        }
+
+        let totalScore = 0;
+
+        // 1. ประเมินหมวด S-T-O-P
+        totalScore += parseInt(document.querySelector('input[name="snoring"]:checked').value);
+        totalScore += parseInt(document.querySelector('input[name="tired"]:checked').value);
+        totalScore += parseInt(document.querySelector('input[name="observed"]:checked').value);
+        totalScore += parseInt(document.querySelector('input[name="bp"]:checked').value);
+
+        // 2. ประเมินหมวด B-A-N-G (คำนวณอัตโนมัติ)
+        const weight = parseFloat(document.getElementById('weight').value);
+        const heightM = parseFloat(document.getElementById('height').value) / 100;
+        const bmi = weight / (heightM * heightM);
+        const age = parseInt(document.getElementById('age').value);
+        const neck = parseFloat(document.getElementById('neck').value);
+        const gender = document.getElementById('gender').value;
+
+        if (bmi > 35) totalScore += 1;
+        if (age > 50) totalScore += 1;
+        if (neck > 40) totalScore += 1;
+        if (gender === 'male') totalScore += 1;
+
+        // 3. ตรวจสอบโรคร่วม (Comorbidities)
+        const hasComorbidity = document.getElementById('disease_ht').checked || 
+                               document.getElementById('disease_ihd').checked || 
+                               document.getElementById('disease_stroke').checked ||
+                               (document.querySelector('input[name="bp"]:checked').value === "1");
+
+        // 4. แสดงผลลัพธ์
+        const resultArea = document.getElementById('resultArea');
+        const scoreText = document.getElementById('scoreText');
+        const adviceText = document.getElementById('adviceText');
+
+        resultArea.className = ''; 
+        scoreText.innerHTML = `คะแนนของคุณคือ: ${totalScore} จาก 8 คะแนน`;
+
+        if ((totalScore >= 3 && hasComorbidity) || totalScore >= 5) {
+            resultArea.classList.add('high-risk');
+            scoreText.innerHTML += `<br><span style="font-size: 24px;">ความเสี่ยงสูง 🔴</span>`;
+            adviceText.innerHTML = `
+                <strong>คำแนะนำ:</strong> ควรปรึกษาแพทย์เฉพาะทาง<br><br>
+                <div style="background-color: #fff; padding: 10px; border-radius: 5px; border: 1px dashed #c0392b; color: #c0392b;">
+                    📍 <strong>Sleep Clinic โรงพยาบาลเปาโลสมุทรปราการ</strong><br>
+                    📞 เบอร์โทรศัพท์: <strong><a href="tel:0818757156" style="color: #c0392b; text-decoration: none;">081-875-7156</a></strong>
+                </div>
+            `;
+        } else if (totalScore >= 3) {
+            resultArea.classList.add('med-risk');
+            scoreText.innerHTML += `<br><span style="font-size: 24px;">ความเสี่ยงปานกลาง 🟡</span>`;
+            adviceText.innerHTML = `<strong>คำแนะนำ:</strong> ควรปฏิบัติตนตามหลัก 10 ประการเพื่อสุขอนามัยการนอนหลับที่ดี เป็นระยะเวลา 3 เดือน หากไม่ดีขึ้นควรพบแพทย์`;
+        } else {
+            resultArea.classList.add('low-risk');
+            scoreText.innerHTML += `<br><span style="font-size: 24px;">ความเสี่ยงต่ำ 🟢</span>`;
+            adviceText.innerHTML = `<strong>คำแนะนำ:</strong> ควรปฏิบัติตนตามหลัก 10 ประการเพื่อสุขอนามัยการนอนหลับที่ดี เพื่อรักษาสุขภาพการนอนต่อไป`;
+        }
+
+        resultArea.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
